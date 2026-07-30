@@ -1,0 +1,245 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+/* .container{
+    height: 50px;
+    width: 100%;
+    display: flex;
+    align-self: center;
+    justify-content: center;
+} */
+.card{
+    display: flex;
+    border: 2px solid beige;
+    width: 70%;
+    align-items: center;
+    justify-content: center;
+    margin: 3px;
+    padding: 2px;
+}
+.img{
+    height: 6rem;
+    width: 12rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.button{
+    position: absolute;
+   right: 4px;
+   bottom: 4px;
+   opacity: 0.9;
+   z-index: 10;
+}
+.button :nth-child(1){
+    padding: 4px;
+    background-color: black;
+    color: white;
+    font-size: 10px;
+    border-radius: 5px;
+    margin-top: 1.5rem;
+}
+
+body{
+    background-color: green;
+    color: white;
+}
+
+.title{
+ height: 6rem;
+ width:800px;
+ color: white;
+}
+.title h1,p{
+    padding: 15px 0px;
+}
+.title p{
+    color: rgb(186, 184, 184);
+}
+
+@media (max-width: 1320px) {
+    html, body{
+        overflow-x: hidden;
+        width: 100vw;
+        margin: 0;
+        padding: 0;
+    }
+
+    .header{
+        height: auto;
+        width: 100%;
+        padding: 8px 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-sizing: border-box;
+    }
+
+    .nabvar{
+        width: 70%;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 0;
+    }
+
+ .search_box {
+    flex: 1;
+    height: 20px;
+    margin: 0;
+    padding: 0 5px;
+  }
+
+  .search_input {
+    font-size: 13px;
+    padding: 0;
+    width: 60%;
+  }
+.support {
+    width: 30%; /* অপ্রয়োজনীয় এলিমেন্ট হাইড */
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+  }
+.hambergur {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .left {
+    background-color: #0f0e0e;
+    position: fixed;
+    top: 0;
+    transition: left 0.3s ease-in-out;
+    left: -120%;
+    width: 373px;
+    z-index: 1;
+    box-shadow: 5px 2px 15px 2px rgba(0, 0,0, 0.7);
+  }
+  .container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow-x: hidden;
+  }
+  .right {
+    width: 100%;
+    padding-bottom: 115px;
+    box-sizing: border-box;
+  }
+
+.cardcontainer {
+    justify-content: center;
+    display: flex;
+    position: relative;
+    margin-right: 200px;
+  }
+  .closed {
+    display: block;
+  }
+
+
+.cards img {
+    height: 130px;
+    width: 100%;
+    object-fit: cover;
+  }
+  .cards {
+   flex: 0 0 130px; /* মোবাইলের জন্য পারফেক্ট কার্ড সাইজ */
+    width: 130px;
+  }
+#artistContainer > .cards img {
+    height: 120px;
+    width: 120px;
+  }
+.butt1 {
+  bottom: 50px;
+    right: 5px;
+    width: 120px;
+    z-index: 5;
+  }
+ 
+ /* ----------------------------------------------------
+     ৬. 🎵 প্লেবার এবং সিকবার ফিক্স (স্ক্রিনের নিচে ভাসবে)
+     ---------------------------------------------------- */
+
+  .playbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    filter: invert(1);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 7px;
+    border-radius: 10px;
+     background: #e2d9d9;
+     padding: 12px 12px 25px 12px;
+     z-index: 1;
+
+  }
+  .songinfo {
+    position: static;
+    overflow: hidden;
+    text-align: center;
+    font-size: 14px;
+    max-width: 90%;
+    color: black;
+    white-space: nowrap;
+    text-overflow: ellipsis; /* ata manea lakar por screen a baki gola...takbea */
+   
+}
+
+  .all {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+   gap: 10px;
+  }
+  .songtime {
+    position: static;/* fixed ar moto dont move */
+    padding: 0;
+    color: #0f0e0e;
+    font-size: 14px;
+    
+  }
+  .seekbar {
+ position: absolute !important;
+    bottom: 4px !important;
+    left: 2% !important;
+    width: 98% !important;
+    margin: 0 !important;
+    height: 4px;
+    background: #000;
+  }
+  
+  .volsong {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    gap: 15px;
+    bottom: 20px;
+  }
+  .volume {
+    position: relative;
+    top: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  
+  .circle {
+    bottom: -4px !important;
+    height: 12px;
+    width: 12px;
+  }
+  
+}

@@ -1,0 +1,912 @@
+@font-face {
+  font-family: "Roboto";
+  src: url("fonts/Roboto-Regular.ttf") format("truetype");
+}
+:root {
+  --a: 0;
+}
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "DM Sans", sans-serif;
+}
+
+body {
+  background-color: black;
+  color: white;
+  font-family: "Roboto", sans-serif;
+}
+
+.header {
+  height: 100px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+
+.nabvar {
+  height: 50px;
+  width: 700px;
+  padding: 0px 20px;
+  gap: 5px;
+  position: relative;
+}
+.hambergur {
+  display: none;
+}
+.icon-btn {
+  height: 40px;
+  width: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.icon-btn img {
+  border-radius: 50%;
+  background: #413e3e;
+}
+
+.icon1 img {
+  background: none;
+  margin-left: auto;
+}
+
+.tool {
+  position: absolute;
+  bottom: -30px;
+  background: #000000;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 15px;
+  opacity: 0;
+  white-space: pre-line;
+  /*ata manea laka ta box ar bitorea dabea */
+}
+
+.icon-btn:hover .tool {
+  opacity: 1;
+}
+
+.search img {
+  background: none;
+  color: #aaa;
+}
+
+.search_box {
+  flex: 1;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  color: #aaa;
+  position: relative;
+  padding: 0 12px;
+  gap: 5px;
+  border: 2px solid rgb(133, 133, 133);
+  margin: 5px;
+  border-radius: 20px;
+}
+
+.search_box:hover {
+  background: #2a2a2a;
+}
+
+.search_input {
+  flex: 1;
+  min-width: 0;
+  padding-right: 100px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: rgb(255, 255, 255);
+  padding: 0px 5px;
+  margin: auto;
+  font-size: 20px;
+}
+
+.shortcut {
+  position: absolute;
+  right: 80px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+}
+
+.search_box:hover .shortcut {
+  opacity: 1;
+}
+
+.key {
+  background: #2f2f2f;
+  border: 1px solid #555;
+  border-bottom: 2px solid #666;
+  color: #fff;
+  padding: 2px 15px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+/* .invert{
+    filter: invert(1);  ata mamea black color ar all image white hoea jabea
+} */
+#spa {
+  padding: 0px 10px;
+  font-size: 25px;
+  top: -2;
+  line-height: 20;
+}
+
+.support {
+  width: 30%;
+  position: relative;
+}
+
+.support span {
+  position: relative;
+  padding: 2px 5px;
+  font-weight: 700;
+  color: #c2c2c2;
+  font-size: 16px;
+}
+
+.support :hover {
+  color: white;
+  font-size: 17px;
+}
+
+.support .line {
+  color: white;
+  line-height: 20px;
+  font-size: 25px;
+  font-weight: 100;
+}
+
+.line:hover {
+  transform: none;
+}
+
+.install img {
+  padding: 0px 3px;
+}
+
+.support button {
+  height: 50px;
+  width: 100px;
+  position: relative;
+  padding: 5px 0px;
+  /* margin-left: auto; */
+  border: 2px solid white;
+  border-radius: 25px;
+  color: #202020;
+  font-size: 17px;
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+}
+
+.support button:hover {
+  color: #202020;
+  font-size: 18px;
+}
+
+/* left library start */
+.container {
+  gap: 15px;
+  display: flex;
+}
+.left {
+  width: 25%;
+  height: 100%;
+  background-color: #121212;
+  display: flex;
+  overflow-y: visible;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.left button {
+  padding: 3px 20px;
+  position: relative;
+  background-color: #1f1f1f;
+  border-radius: 10px;
+  color: white;
+  border: 2px solid #1f1f1f;
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.library-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 90%;
+  padding: 10px 10px;
+  margin: auto;
+  font-weight: 700;
+}
+.plus {
+  position: relative;
+}
+.dropdown {
+  height: 500px;
+  width: 500px;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: absolute;
+  display: none;
+  left: 0;
+  top: 55px;
+  z-index: 999;
+}
+.show {
+  display: block;
+}
+.plusicon {
+  transition: 0.2s;
+}
+.rotate {
+  transform: rotate(45deg);
+  transition: 0.2s;
+}
+
+.drodown button {
+  padding: 20px;
+  top: 50px;
+}
+
+.closed button {
+  position: relative;
+  display: flex;
+  display: none;
+}
+.closed {
+  display: none;
+}
+.butt {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 15px;
+  border: none;
+  gap: 10px;
+  z-index: 5;
+}
+.item {
+  display: flex;
+  align-items: center;
+  padding: 5px 0px;
+  gap: 10px;
+}
+
+.item:hover {
+  background: #605959;
+  border-radius: 10px;
+  width: 100%;
+  cursor: pointer;
+}
+.item:hover img {
+  transform: rotate(10deg);
+  filter: green;
+}
+hr {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid rgb(176, 175, 175);
+}
+
+.butt img {
+  height: 20px;
+  width: 20px;
+  background-color: #3e3e3e;
+  padding: 5px 10px;
+  left: 0;
+  border: 2px solid #3e3e3e;
+  border-radius: 50%;
+}
+
+/* .butt img :hover{
+    color: green;
+    transform: translateX(30deg)
+} */
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.desc {
+  font-size: 15px;
+  color: #b3b3b3;
+}
+
+/* box section */
+
+.allbox {
+  gap: 10px;
+}
+.box {
+  width: 80%;
+  padding: 20px 25px;
+  margin: 15px auto;
+  height: auto;
+  border: 2px solid #1f1f1f;
+  background-color: #1f1f1f;
+  color: white;
+  font-weight: 700;
+}
+.text1 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* gap: 10px;  */
+}
+
+.songlist {
+  height: 450px;
+  width: 100%;
+  overflow: auto;
+  /* margin: 30px 0px; */
+}
+
+.songlist ul {
+  padding: 20px 0px;
+  cursor: pointer;
+}
+
+.songlist ul li {
+  display: flex;
+  justify-content: space-between;
+  list-style-type: decimal;
+  font-size: 1rem;
+  padding: 10px 0px;
+  gap: 10px;
+  border: 1px solid #ffffff;
+  margin: 12px 0px;
+  border-radius: 5px;
+}
+.song1 {
+  display: flex;
+  gap: 10px;
+  font-size: 20px;
+}
+.song1 img {
+  padding: 5px 5px;
+  height: 20px;
+  width: 20px;
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  gap: 5px;
+}
+.play2 img {
+  padding: 10px 0px;
+height: 30px;
+width: 30px;
+  filter: invert(1);
+}
+.playnow {
+  display: flex;
+  font-size: 14px;
+  padding: 10px 3px;
+}
+.text1 :nth-child(2) {
+  font-family: 500;
+  font-size: 12px;
+}
+.text1 button {
+  position: relative;
+  padding: 4px 8px;
+  background-color: white;
+  color: black;
+  font-weight: 700;
+  border-radius: 15px;
+}
+
+.fotter {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  width: 70%;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 40px;
+}
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.row a {
+  color: gray;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.row a:hover {
+  color: white;
+}
+.twin {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+}
+.cook a {
+  color: white;
+}
+.cook a:hover {
+  text-decoration: underline;
+}
+
+.english {
+  height: 8vh;
+  padding: 2px 14px;
+}
+.english button {
+  display: flex;
+  padding: 7px 13px;
+  border-radius: 15px;
+  border: 2px solid rgb(151, 151, 151);
+  background: transparent;
+  gap: 5px;
+  transition: 0.2s;
+}
+.english button:hover {
+  cursor: pointer;
+  border: 2px solid rgb(224, 223, 223);
+  transform: scale(1.05);
+}
+
+.right {
+  width: 75%;
+  height: 100%;
+  position: relative;
+  border-radius: 20px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.header2{
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+}
+.header2 :hover {
+  text-decoration: underline;
+}
+.header2 h2 {
+  padding: 5px 10px;
+  font-weight: 700;
+}
+.header2 h4 {
+  padding: 5px 25px;
+  color: rgb(155, 154, 154);
+}
+.header2 h4:hover {
+  color: white;
+}
+/* card */
+
+.card-slider-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.cardcontainer {
+  padding: 15px 5px;
+  display: flex;
+  position: relative;
+  width: 100%;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: auto;
+  scroll-behavior: smooth; /* স্ক্রোলবার লুকিয়ে রাখার জন্য */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+/* Chrome, Safari-তে স্ক্রোলবার লুকানো */
+.cardcontainer::-webkit-scrollbar {
+  display: none;
+}
+
+.cards {
+  flex: 0 0 200px; /* কার্ড যেন ছোট (shrink) না হয় কার্ডের ফিক্সড ওয়াইডথ ২০০ পিক্সেল */
+  background-color: #121212;
+  border-radius: 10px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+.cards img {
+  width: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.cards:hover {
+  background-color: #201f1f;
+  padding: 1px;
+  --a: 1;
+  cursor: pointer;
+  scroll-behavior: smooth;
+}
+
+#artistContainer>.cards:hover {
+  background-color: #201f1f;
+  padding: 1px;
+  --a: 1;
+  cursor: pointer;
+  scroll-behavior: smooth;
+}
+
+#artistContainer>.cards{
+  background-color: #000000;
+}
+#artistContainer>.cards img{
+  border-radius: 50%;
+
+}
+.slide-btn{
+    position: absolute;
+    /* top: 50%;
+    transform: translateY(-50%); */
+    background-color: rgba(4, 4, 4, 0.7);
+    color: white ;
+    cursor: pointer;
+    border: none;
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    z-index: 10; 
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.slide-btn:hover{
+    background-color: rgb(47, 52, 47);
+    transform: scale(1.1);
+}
+
+.left-btn{
+    left: 5px;
+    display: none;
+}
+.right-btn{
+right: 5px;
+}
+/* .cards > *{
+    padding-top: 10px;
+} */
+#butt1 {
+  position: absolute;
+  background-color: green;
+  border: 5px solid green;
+  padding: 5px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  right: 2px;
+  bottom: 100px;
+  border-radius: 50%;
+  opacity: var(--a);
+  cursor: pointer;
+}
+
+
+.playbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  bottom: 0px;
+  filter: invert(1);
+  background: #e2d9d9;
+  border-radius: 10px;
+  width: 100%;
+  padding: 12px;
+  width: 70vw;
+  min-height: 40px;
+}
+.playbar img {
+  cursor: pointer;
+}
+.songList {
+  height: 544px;
+  overflow: auto;
+  margin-bottom: 44px;
+}
+.songinfo {
+  font-size: 20px;
+  padding: 0px 20px;
+  font-weight: 600;
+  left: 10px;
+  top: 15px;
+  color: black;
+  position: absolute;
+}
+.all img {
+  height: 35px;
+  width: 35px;
+}
+.songtime {
+  position: absolute;
+  padding: 0px 120px;
+  right: 70px;
+  color: black;
+  font-size: 22px;
+  font-weight: 600;
+  top: 15px;
+}
+.volume {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  right: 5px;
+  top: 13px;
+  gap: 10px;
+}
+.volume img {
+  width: 30px;
+  cursor: pointer;
+}
+.range input {
+  cursor: pointer;
+}
+.volume:hover::after.range {
+  display: block;
+}
+.seekbar {
+  position: absolute;
+  bottom: 0;
+  height: 3px;
+  border: 1px solid #050505;
+  width: 98%;
+  border-radius: 10px;
+  margin: 6px;
+  cursor: pointer;
+  background: #050505;
+}
+.circle {
+  position: absolute;
+  height: 13px;
+  width: 13px;
+  border-radius: 50%;
+  background: #050505;
+  bottom: 3px;
+  left: 0.5%;
+  right: 15%;
+  transition: left 0.2s;
+  cursor: pointer;
+}
+.stop {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+/* ==========================================
+   📱 Perfect Mobile Responsive Fix (iPhone / Mobile)
+   ========================================== */
+@media (max-width: 1320px) {
+    html, body{
+        overflow-x: hidden;
+        width: 100vw;
+        margin: 0;
+        padding: 0;
+    }
+/* ২. হেডার এবং সার্চবার রেসপনসিভ (একদম স্ক্রিনে ফিট থাকবে) */
+    .header{
+        height: auto;
+        width: 100%;
+        padding: 8px 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-sizing: border-box;
+    }
+
+    .nabvar{
+        width: 70%;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 0;
+    }
+
+ .search_box {
+    flex: 1;
+    height: 30px;
+    margin: 0;
+    padding: 0 5px;
+  }
+
+  .search_input {
+    font-size: 13px;
+    padding: 0;
+    width: 60%;
+  }
+.support {
+    width: 30%; /* অপ্রয়োজনীয় এলিমেন্ট হাইড */
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+  }
+.hambergur {
+    display: flex !important;
+    padding: 10px;
+    
+  }
+  .closed{
+    display: block;
+  }
+  .closed button{
+    display: block;
+  }
+.shortcut{
+  display: none;
+}
+.support span{
+  display: none;
+}
+  .left {
+    background-color: #0f0e0e;
+    position: fixed;
+    top: 0;
+    transition: left 0.3s ease-in-out;
+    left: -120%;
+    width: 373px;
+    z-index: 1;
+    box-shadow: 5px 2px 15px 2px rgba(0, 0,0, 0.7);
+  }
+  .container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow-x: hidden;
+  }
+  .right {
+    width: 100%;
+    padding-bottom: 115px;
+    /* box-sizing: border-box; */
+  }
+
+.cardcontainer {
+    justify-content: center;
+    display: flex;
+    position: relative;
+    /* margin-left: 100px; */
+  }
+  
+.cards img {
+    height: 130px;
+    width: 100%;
+    object-fit: cover;
+  }
+  .cards {
+   flex: 0 0 130px; /* মোবাইলের জন্য পারফেক্ট কার্ড সাইজ */
+    width: 130px;
+  }
+#artistContainer > .cards img {
+    height: 120px;
+    width: 120px;
+  }
+.butt1 {
+  bottom: 50px;
+    right: 5px;
+    width: 120px;
+    z-index: 5;
+  }
+  
+
+  .slide-btn{
+    position: absolute;
+    /* top: 50%;
+    transform: translateY(-50%); */
+  
+}
+ 
+ /* ----------------------------------------------------
+     ৬. 🎵 প্লেবার এবং সিকবার ফিক্স (স্ক্রিনের নিচে ভাসবে)
+     ---------------------------------------------------- */
+
+  .playbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    filter: invert(1);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 7px;
+    border-radius: 10px;
+     background: #e2d9d9;
+     padding: 12px 12px 25px 12px;
+     z-index: 999;
+
+  }
+  .songinfo {
+    position: static;
+    overflow: hidden;
+    text-align: center;
+    font-size: 14px;
+    max-width: 90%;
+    color: black;
+    white-space: nowrap;
+    text-overflow: ellipsis; /* ata manea lakar por screen a baki gola...takbea */
+   
+}
+
+  .all {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+   gap: 10px;
+  }
+  .songtime {
+    position: relative;/* fixed ar moto dont move */
+    text-align: center;
+    left: 5px;
+    padding: 10px 0 0 0;
+    color: #0f0e0e;
+    font-size: 14px;
+    
+  }
+  .seekbar {
+ position: absolute !important;
+    bottom: 3px !important;
+    left: 2% !important;
+    width: 98% !important;
+    margin: 0 !important;
+    height: 3px;
+    background: #000;
+  }
+  
+  .volsong {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    gap: 15px;
+    bottom: 20px;
+  }
+  .volume {
+    position: relative;
+    top: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  
+  .circle {
+    bottom: -4px !important;
+    height: 12px;
+    width: 12px;
+  }
+  
+}
+
+
+
